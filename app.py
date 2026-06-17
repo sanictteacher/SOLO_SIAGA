@@ -5,7 +5,7 @@ def get_base64_image(image_path):
     with open(image_path, "rb") as img_file:
         return base64.b64encode(img_file.read()).decode()
 
-img_base64 = get_base64_image(r"https://github.com/sanictteacher/SOLO_SIAGA/blob/main/Foto%20foto/background 1.jpeg")
+img_base64 = get_base64_image("Foto foto/background 1.jpeg")
 
 st.markdown(f"""
 <style>
@@ -79,7 +79,7 @@ if menu == "🏠 Beranda":
     st.write("Azka Tsabita Azzahra - 8")
     st.write("Veisya Saffaina Sasongko - 27")
     st.write(" ")
-    st.image(r"https://github.com/sanictteacher/SOLO_SIAGA/blob/main/Foto%20foto/Foto_1.jpg", width=500)
+    st.image("Foto foto/Foto_1.jpg", width=500)
 #==============================================================
 #                      PENGETAHUAN
 #==============================================================
@@ -115,9 +115,9 @@ elif menu == "📖 Pengetahuan":
 
     kolom_kiri, kolom_kanan = st.columns(2)
     with kolom_kiri: 
-     st.image(r"https://github.com/sanictteacher/SOLO_SIAGA/blob/main/Foto%20foto/Foto_3.jpg", width=500)
+     st.image("Foto foto/Foto_3.jpg", width=500)
     with kolom_kanan:
-     st.image(r"https://github.com/sanictteacher/SOLO_SIAGA/blob/main/Foto%20foto/foto 2.jpg", width=500)
+     st.image("Foto foto/foto 2.jpg", width=500)
 
     st.subheader("Cara Bijak Menerima Berita Bencana (Anti-Hoaks)")
     st.write("Saat terjadi bencana, informasi palsu (hoaks) sering menyebar dengan cepat melalui grup WhatsApp maupun media sosial, sehingga penting untuk menyaring informasi agar tidak panik. Ingat bahwa gempa bumi tidak dapat diprediksi secara akurat kapan jam dan menit terjadinya. Oleh karena itu, selalu percayai informasi dari sumber resmi pemerintah seperti BMKG untuk informasi gempa dan cuaca, serta BNPB/BPBD atau PVMBG untuk informasi aktivitas gunung berapi. Selain itu, jangan langsung membagikan pesan yang menakut-nakuti tanpa sumber yang jelas, seperti kabar tentang gempa susulan yang berasal dari 'orang pintar'; sebaiknya hapus dan jangan diteruskan kepada orang lain. Mengikuti simulasi kebencanaan yang diadakan sekolah juga sangat penting karena latihan tersebut membantu tubuh bereaksi lebih cepat saat keadaan darurat, sehingga kita dapat tetap tenang dan tidak mudah terpengaruh oleh kepanikan massal.")
