@@ -1,0 +1,142 @@
+ALGORITMA Solo_Raya_Tangguh_Bencana
+
+DEKLARASI:
+    Variabel menu, nama: String
+    Variabel skor: Integer
+    Variabel q1, q2, q3, q4, q5, q6, q7, q8, q9, q10: String
+    Variabel mulai_kuis: Boolean
+
+DESKRIPSI:
+    // --- 1. INISIALISASI & SETTING TAMPILAN ---
+    FUNGSI Ambil_Gambar_Latar_Belakang()
+    TAMPILKAN_GAYA_CSS_DAN_LATAR_BELAKANG()
+    
+    JIKA session_state.menu BELUM_ADA MAKA
+        session_state.menu <- "🏠 Beranda"
+    AKHIR_JIKA
+
+    TAMPILKAN_JUDUL("Solo Raya Tangguh Bencana")
+
+    // --- 2. NAVIGASI MENU (TOMBOL ATAS) ---
+    BUAT_KOLOM(col1, col2, col3)
+    
+    DI_DALAM col1:
+        JIKA TOMBOL_DIKLIK("🏠 BERANDA") MAKA
+            session_state.menu <- "🏠 Beranda"
+            REFRESH_HALAMAN()
+        AKHIR_JIKA
+        
+    DI_DALAM col2:
+        JIKA TOMBOL_DIKLIK("📖 PENGETAHUAN") MAKA
+            session_state.menu <- "📖 Pengetahuan"
+            REFRESH_HALAMAN()
+        AKHIR_JIKA
+        
+    DI_DALAM col3:
+        JIKA TOMBOL_DIKLIK("📝 KUIS") MAKA
+            session_state.menu <- "📝 Kuis"
+            REFRESH_HALAMAN()
+        AKHIR_JIKA
+
+    menu <- session_state.menu
+    TAMPILKAN_GARIS_PEMBATAS()
+
+    // --- 3. KONTEN HALAMAN BERDASARKAN MENU ---
+    
+    // === HALAMAN BERANDA ===
+    JIKA menu KONSISTEN "🏠 Beranda" MAKA
+        TAMPILKAN_TEKS("Proyek Pameran Web Interaktif")
+        TAMPILKAN_TEKS("Website ini dibuat untuk meningkatkan kesadaran masyarakat...")
+        TAMPILKAN_TEKS("Disusun oleh: Azka Tsabita Azzahra & Veisya Saffaina Sasongko")
+        TAMPILKAN_GAMBAR("Foto_1.jpg")
+
+    // === HALAMAN PENGETAHUAN ===
+    MELAINKAN JIKA menu KONSISTEN "📖 Pengetahuan" MAKA
+        TAMPILKAN_JUDUL("Bencana Alam di Solo Raya")
+        TAMPILKAN_SUBJUDUL("3 Bencana yang Sering Terjadi di Solo Raya:")
+        TAMPILKAN_TEKS("1. Gempa Bumi, 2. Erupsi Gunung Berapi, 3. Banjir")
+        
+        TAMPILKAN_SUBJUDUL("Panduan Kesiapsiagaan Bencana")
+        TAMPILKAN_TEKS("A. Saat Gempa Bumi (Drop, Cover, Hold On)")
+        TAMPILKAN_TEKS("B. Saat Erupsi & Hujan Abu (Masker & Kacamata)")
+        TAMPILKAN_TEKS("C. Menyiapkan Tas Siaga Bencana (TSB)")
+        
+        BUAT_KOLOM_KEMBAR(kolom_kiri, kolom_kanan)
+        DI_DALAM kolom_kiri: TAMPILKAN_GAMBAR("Foto_3.jpg")
+        DI_DALAM kolom_kanan: TAMPILKAN_GAMBAR("foto 2.jpg")
+        
+        TAMPILKAN_SUBJUDUL("Cara Bijak Menerima Berita Bencana (Anti-Hoaks)")
+        TAMPILKAN_TEKS("Saring informasi, percayai BMKG/BNPB, ikuti simulasi sekolah...")
+
+    // === HALAMAN KUIS ===
+    MELAINKAN JIKA menu KONSISTEN "📝 Kuis" MAKA
+        TAMPILKAN_JUDUL("Cek Seberapa Siaga Bencana Kamu?")
+
+        JIKA session_state.mulai_kuis BELUM_ADA MAKA
+            session_state.mulai_kuis <- False
+        AKHIR_JIKA
+
+        // Tahap Input Nama
+        JIKA session_state.mulai_kuis KONSISTEN False MAKA
+            nama <- INPUT_TEKS("Masukkan Namamu!")
+            JIKA TOMBOL_DIKLIK("Mulai Kuis") MAKA
+                JIKA nama KOSONG MAKA
+                    TAMPILKAN_PERINGATAN("Masukkan nama kamu dahulu ya!")
+                MELAINKAN
+                    session_state.nama <- nama
+                    session_state.mulai_kuis <- True
+                    REFRESH_HALAMAN()
+                AKHIR_JIKA
+            AKHIR_JIKA
+            
+        // Tahap Pengerjaan Soal
+        MELAINKAN
+            TAMPILKAN_PESAN_SUKSES("Selamat Mengerjakan, " + session_state.nama)
+            
+            // Menampilkan Pilihan Ganda (Ya/Tidak)
+            q1 <- PILIHAN_RADIO("Soal 1: Berlindung di bawah meja saat gempa?")
+            q2 <- PILIHAN_RADIO("Soal 2: Solo Raya berpotensi Tsunami?")
+            q3 <- PILIHAN_RADIO("Soal 3: Gempa Solo karena sesar aktif daratan?")
+            q4 <- PILIHAN_RADIO("Soal 4: Gunung Merapi paling berdampak ke Solo?")
+            q5 <- PILIHAN_RADIO("Soal 5: Boleh berdiri di dekat lemari kaca?")
+            q6 <- PILIHAN_RADIO("Soal 6: Berlari ke dalam gedung saat di lapangan?")
+            q7 <- PILIHAN_RADIO("Soal 7: Lift aman digunakan saat gempa reda?")
+            q8 <- PILIHAN_RADIO("Soal 8: Makanan & obat didahulukan di TSB?")
+            q9 <- PILIHAN_RADIO("Soal 9: Percaya pesan berantai gempa jam 12 malam?")
+            q10 <- PILIHAN_RADIO("Soal 10: Tujuan simulasi agar refleks & tidak panik?")
+
+            // Hitung Skor
+            JIKA TOMBOL_DIKLIK("Lihat Hasil") MAKA
+                skor <- 0
+                JIKA q1 KONSISTEN "Ya" MAKA skor <- skor + 10 AKHIR_JIKA
+                JIKA q2 KONSISTEN "Tidak" MAKA skor <- skor + 10 AKHIR_JIKA
+                JIKA q3 KONSISTEN "Ya" MAKA skor <- skor + 10 AKHIR_JIKA
+                JIKA q4 KONSISTEN "Ya" MAKA skor <- skor + 10 AKHIR_JIKA
+                JIKA q5 KONSISTEN "Tidak" MAKA skor <- skor + 10 AKHIR_JIKA
+                JIKA q6 KONSISTEN "Tidak" MAKA skor <- skor + 10 AKHIR_JIKA
+                JIKA q7 KONSISTEN "Tidak" MAKA skor <- skor + 10 AKHIR_JIKA
+                JIKA q8 KONSISTEN "Ya" MAKA skor <- skor + 10 AKHIR_JIKA
+                JIKA q9 KONSISTEN "Tidak" MAKA skor <- skor + 10 AKHIR_JIKA
+                JIKA q10 KONSISTEN "Ya" MAKA skor <- skor + 10 AKHIR_JIKA
+                
+                TAMPILKAN_JUDUL("Skor Anda : " + skor + "/100")
+                
+                // Evaluasi Kategori
+                JIKA skor >= 80 MAKA
+                    TAMPILKAN_PESAN_SUKSES("🏆 Sangat Siaga")
+                MELAINKAN JIKA skor >= 60 MAKA
+                    TAMPILKAN_PESAN_PERINGATAN("⚠️ Cukup Siaga")
+                MELAINKAN
+                    TAMPILKAN_PESAN_ERROR("💀 PERLU BELAJAR LAGI!")
+                AKHIR_JIKA
+            AKHIR_JIKA
+
+            // Tombol Reset Kuis
+            JIKA TOMBOL_DIKLIK("Ulangi Kuis") MAKA
+                session_state.mulai_kuis <- False
+                REFRESH_HALAMAN()
+            AKHIR_JIKA
+        AKHIR_JIKA
+    AKHIR_JIKA
+
+SELESAI
